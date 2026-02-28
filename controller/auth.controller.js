@@ -78,8 +78,15 @@ export const signin = async (req, res, next) => {
 
     const { password: pass, ...rest } = validUser._doc
 
-    res.status(200).cookie("access_token", token, { httpOnly: true }).json(rest)
-  } catch (error) {
+res
+  .status(200)
+  .cookie("access_token", token, {
+    httpOnly: true,
+    secure: true,       //  required for HTTPS (Render)
+    sameSite: "none",   //  allow cross-domain cookies
+   // maxAge: 7 * 24 * 60 * 60 * 1000, // optional (7 days)
+  })
+  .json(rest)  } catch (error) {
     next(error)
   }
 }
